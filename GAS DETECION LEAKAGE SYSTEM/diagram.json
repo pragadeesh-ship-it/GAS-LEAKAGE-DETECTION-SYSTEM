@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 125.4, "left": 57, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": -26.1, "left": 410.2, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -90, "left": 13.4, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -24,
+      "left": 9.05,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "led1:A", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "uno:7", "green", [ "h0" ] ],
+    [ "led1:C", "uno:GND.1", "green", [ "v105.6", "h144.4", "v67.2" ] ],
+    [ "gas1:GND", "uno:GND.2", "black", [ "h28.8", "v220", "h-355.2" ] ],
+    [ "uno:5V", "gas1:VCC", "red", [ "v-9.7", "h378.2", "v-278.4" ] ],
+    [ "uno:A1", "gas1:AOUT", "green", [ "v19.1", "h349.5", "v-345.6" ] ]
+  ],
+  "dependencies": {}
+}

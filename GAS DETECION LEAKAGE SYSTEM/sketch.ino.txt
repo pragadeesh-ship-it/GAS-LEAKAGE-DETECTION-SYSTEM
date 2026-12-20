@@ -1,0 +1,41 @@
+const int gasSensor = A0;
+const int ledPin = 3;
+
+int gasValue = 0;
+int threshold = 400;
+
+void setup() {
+
+  Serial.begin(9600);
+
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+
+  // Read gas sensor value
+  gasValue = analogRead(gasSensor);
+
+  // Display sensor reading
+  Serial.print("Gas Sensor Value: ");
+  Serial.println(gasValue);
+
+  // Check threshold
+  if (gasValue > threshold) {
+
+    digitalWrite(ledPin, HIGH);
+
+    Serial.println("ALERT: Sensor threshold crossed!");
+
+  }
+  else {
+
+    digitalWrite(ledPin, LOW);
+
+    Serial.println("Normal sensor reading");
+
+  }
+
+  // Read every one second
+  delay(1000);
+}
